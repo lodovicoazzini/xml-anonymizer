@@ -8,6 +8,12 @@
   },
   "rules": [
     {
+      "id": "hash_all_ibans",
+      "selector": "/company/**/iban",
+      "target": "text",
+      "method": "hash"
+    },
+    {
       "id": "hash_all_emails",
       "selector": "/company/**/email",
       "target": "text",

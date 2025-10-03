@@ -128,6 +128,34 @@ Selectors use an XPath-like syntax:
 - **Deep wildcard**: `/root/**/email` (matches at any depth)
 - **Namespaces**: Use prefixes as they appear in the document: `/root/ns:user/email`
 
+### Global tag anonymization (anywhere)
+
+To anonymize a specific element everywhere it appears under a root, use the deep wildcard `**` before the element name. For example, to anonymize every `<iban>` element anywhere under `/root`:
+
+```json
+{
+  "rules": [
+    {
+      "id": "hash_all_ibans",
+      "selector": "/root/**/iban",
+      "target": "text",
+      "method": "hash"
+    }
+  ]
+}
+```
+
+For namespaced elements, include the prefix as it appears in the XML:
+
+```json
+{
+  "namespaces": { "fin": "http://example.com/finance" },
+  "rules": [
+    { "selector": "/root/**/fin:iban", "target": "text", "method": "hash" }
+  ]
+}
+```
+
 ### Targets
 
 - `"text"`: Element text content

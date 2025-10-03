@@ -157,6 +157,64 @@ public class IntegrationTests
     }
 
     [Fact]
+    public void ProcessFile_GlobalTagAnywhere_AppliesEverywhere()
+    {
+        // Arrange: IBAN appears in multiple branches
+        var inputXml = @"<?xml version=""1.0""?>
+<root>
+    <customer>
+        <iban>DE89370400440532013000</iban>
+        <accounts>
+            <account>
+                <iban>FR7630006000011234567890189</iban>
+            </account>
+        </accounts>
+    </customer>
+    <vendors>
+        <vendor>
+            <payments>
+                <iban>IT60X0542811101000000123456</iban>
+            </payments>
+        </vendor>
+    </vendors>
+</root>";
+
+        var config = new AnonymizationConfig
+        {
+            Rules = new List<AnonymizationRule>
+            {
+                new() { Selector = "/root/**/iban", Target = "text", Method = "hash" }
+            }
+        };
+
+        var inputPath = Path.GetTempFileName();
+        var outputPath = Path.GetTempFileName();
+
+        try
+        {
+            File.WriteAllText(inputPath, inputXml, Encoding.UTF8);
+
+            var compiledRules = config.Rules.Select(r => new CompiledRule(r)).ToList();
+            var factory = new AnonymizerFactory(new byte[16]);
+            var processor = new XmlAnonymizerProcessor(compiledRules, factory);
+
+            // Act
+            processor.ProcessFile(inputPath, outputPath);
+
+            // Assert
+            var outputXml = File.ReadAllText(outputPath, Encoding.UTF8);
+            Assert.DoesNotContain("DE89370400440532013000", outputXml);
+            Assert.DoesNotContain("FR7630006000011234567890189", outputXml);
+            Assert.DoesNotContain("IT60X0542811101000000123456", outputXml);
+        }
+        finally
+        {
+            File.Delete(inputPath);
+            File.Delete(outputPath);
+        }
+    }
+
+    [Fact]
     public void ProcessFile_PreservesXmlStructure()
     {
         // Arrange

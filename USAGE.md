@@ -209,6 +209,29 @@ If your XML uses namespaces, define them in the configuration:
 - `*` matches any single element: `/root/*/email`
 - `**` matches any depth: `/root/**/email` (matches `/root/email`, `/root/user/email`, `/root/dept/user/email`, etc.)
 
+### Global tag anonymization
+
+To apply a rule to a tag regardless of its position, use the deep wildcard form before the tag name. Example: anonymize every `<iban>` element anywhere under `/root`:
+
+```json
+{
+  "rules": [
+    { "id": "all_ibans", "selector": "/root/**/iban", "target": "text", "method": "hash" }
+  ]
+}
+```
+
+For namespaced tags, include the prefix (define it in `namespaces` if needed):
+
+```json
+{
+  "namespaces": { "fin": "http://example.com/finance" },
+  "rules": [
+    { "selector": "/root/**/fin:iban", "target": "text", "method": "hash" }
+  ]
+}
+```
+
 ### Custom Encoding
 
 Force specific output encoding:

@@ -41,5 +41,25 @@ public class PathMatcherTests
         Assert.True(matcher.Matches("/root/ns:user/email"));
         Assert.False(matcher.Matches("/root/user/email"));
     }
+
+    [Theory]
+    [InlineData("/root/**/iban", "/root/iban", true)]
+    [InlineData("/root/**/iban", "/root/customer/iban", true)]
+    [InlineData("/root/**/iban", "/root/customer/accounts/iban", true)]
+    [InlineData("/root/**/iban", "/other/iban", false)]
+    public void PathMatcher_MatchesGlobalTagAnywhere(string pattern, string path, bool expected)
+    {
+        var matcher = new PathMatcher(pattern);
+        Assert.Equal(expected, matcher.Matches(path));
+    }
+
+    [Fact]
+    public void PathMatcher_MatchesNamespacedTagAnywhere()
+    {
+        var matcher = new PathMatcher("/root/**/fin:iban");
+        Assert.True(matcher.Matches("/root/fin:iban"));
+        Assert.True(matcher.Matches("/root/user/fin:iban"));
+        Assert.False(matcher.Matches("/root/user/iban"));
+    }
 }
 

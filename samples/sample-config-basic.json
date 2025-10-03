@@ -1,0 +1,27 @@
+{
+  "$schema": "../config.schema.json",
+  "rules": [
+    {
+      "id": "anonymize_emails",
+      "selector": "/root/user/email",
+      "target": "text",
+      "method": "hash"
+    },
+    {
+      "id": "redact_passwords",
+      "selector": "/root/user/password",
+      "target": "text",
+      "method": "remove"
+    },
+    {
+      "id": "mask_ssn",
+      "selector": "/root/user/ssn",
+      "target": "text",
+      "method": "replace_constant",
+      "params": {
+        "value": "XXX-XX-XXXX"
+      }
+    }
+  ]
+}
+

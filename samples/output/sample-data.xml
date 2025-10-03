@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<company>
+  <department name="Engineering">
+    <employee id="E001" email="a922a3706162bfb7fd88cf4d84833f5791f8e646cff19ee05d5a6cbc0a6cea56" salary="120000">
+      <name>Alice Johnson</name>
+      <birthdate>1985-06-23</birthdate>
+      <phone>555-1234</phone>
+      <contact>
+        <email>ba881fd6226ea2e02e94758a126d200e680e13c19039b9e291450ac304690119</email>
+      </contact>
+    </employee>
+    <employee id="E002" email="2251d7dff4967acd2e7ff9db3104c8973d3a429700eb2e33f4501660681656ed" salary="110000">
+      <name>Bob Smith</name>
+      <birthdate>1990-10-30</birthdate>
+      <phone>555-5678</phone>
+      <contact>
+        <email>5fa6fe529b265c7cb034b3d12da120b43519fd3c823dd02c49d33a4ded9a6538</email>
+      </contact>
+    </employee>
+  </department>
+  <department name="Sales">
+    <employee id="S001" email="560b5ad378c3d7593b613502a0989d190f53ae126535cc04ec3fe0c7d71261f6" salary="95000">
+      <name>Charlie Brown</name>
+      <birthdate>1989-02-11</birthdate>
+      <phone>555-9012</phone>
+      <contact>
+        <email>42eaab20dd7b3c67eca0bb9ca8281b0f0eeb6e090c1e14bd9b5c85a6135067e5</email>
+      </contact>
+    </employee>
+  </department>
+  <support>
+    <contact>support@[REDACTED].com</contact>
+  </support>
+</company>
+

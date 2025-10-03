@@ -1,0 +1,89 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "XML Anonymizer Configuration",
+  "description": "Configuration schema for XML Anonymizer rules",
+  "type": "object",
+  "properties": {
+    "namespaces": {
+      "type": "object",
+      "description": "Namespace prefix bindings",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "description": "Default values for rules",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "Default anonymization method"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "description": "List of anonymization rules",
+      "items": {
+        "$ref": "#/definitions/rule"
+      },
+      "minItems": 1
+    }
+  },
+  "required": ["rules"],
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the rule"
+        },
+        "selector": {
+          "type": "string",
+          "description": "XPath-like selector (absolute path, supports * and **)",
+          "pattern": "^/.*"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target type",
+          "enum": ["text", "attribute"]
+        },
+        "attribute": {
+          "type": "string",
+          "description": "Attribute name (required when target is 'attribute')"
+        },
+        "method": {
+          "type": "string",
+          "description": "Anonymization method",
+          "enum": [
+            "replace_constant",
+            "remove",
+            "hash",
+            "regex_substitute",
+            "shuffle_alpha",
+            "mask_number",
+            "date_shift"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Method-specific parameters",
+          "additionalProperties": true
+        }
+      },
+      "required": ["selector", "target", "method"],
+      "if": {
+        "properties": {
+          "target": {
+            "const": "attribute"
+          }
+        }
+      },
+      "then": {
+        "required": ["attribute"]
+      }
+    }
+  }
+}
+

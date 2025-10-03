@@ -1,0 +1,72 @@
+{
+  "$schema": "../config.schema.json",
+  "namespaces": {
+    "corp": "http://company.com/corporate"
+  },
+  "defaults": {
+    "method": "hash"
+  },
+  "rules": [
+    {
+      "id": "hash_all_emails",
+      "selector": "/company/**/email",
+      "target": "text",
+      "method": "hash",
+      "params": {
+        "format": "hex"
+      }
+    },
+    {
+      "id": "mask_phone_numbers",
+      "selector": "/company/*/phone",
+      "target": "text",
+      "method": "mask_number",
+      "params": {
+        "mask_char": "X"
+      }
+    },
+    {
+      "id": "anonymize_email_attributes",
+      "selector": "/company/department/employee",
+      "target": "attribute",
+      "attribute": "email",
+      "method": "hash"
+    },
+    {
+      "id": "shift_birthdates",
+      "selector": "/company/**/birthdate",
+      "target": "text",
+      "method": "date_shift",
+      "params": {
+        "days": 100
+      }
+    },
+    {
+      "id": "regex_partial_email",
+      "selector": "/company/support/contact",
+      "target": "text",
+      "method": "regex_substitute",
+      "params": {
+        "pattern": "(\\w+)@(\\w+)\\.(\\w+)",
+        "replacement": "$1@[REDACTED].$3"
+      }
+    },
+    {
+      "id": "shuffle_names",
+      "selector": "/company/employee/name",
+      "target": "text",
+      "method": "shuffle_alpha"
+    },
+    {
+      "id": "redact_salary",
+      "selector": "/company/employee",
+      "target": "attribute",
+      "attribute": "salary",
+      "method": "replace_constant",
+      "params": {
+        "value": "CONFIDENTIAL"
+      }
+    }
+  ]
+}
+

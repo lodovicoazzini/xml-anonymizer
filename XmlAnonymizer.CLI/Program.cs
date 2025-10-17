@@ -80,7 +80,7 @@ class Program
             encodingOption
         };
 
-        rootCommand.SetHandler(async (context) =>
+        rootCommand.SetHandler((context) =>
         {
             var root = context.ParseResult.GetValueForOption(rootOption)!;
             var config = context.ParseResult.GetValueForOption(configOption)!;
@@ -96,6 +96,7 @@ class Program
 
             var exitCode = Execute(root, config, outDir, include, exclude, parallel, dryRun, backup, logLevel, seed, encodingName);
             context.ExitCode = exitCode;
+            return Task.CompletedTask;
         });
 
         return await rootCommand.InvokeAsync(args);

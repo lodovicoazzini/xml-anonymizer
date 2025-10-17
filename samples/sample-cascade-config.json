@@ -1,0 +1,24 @@
+{
+  "$schema": "../config.schema.json",
+  "rules": [
+    {
+      "id": "anonymize_emails",
+      "selector": "/root/user/email",
+      "target": "text",
+      "method": "hash",
+      "cascade": true,
+      "case_sensitive": false
+    },
+    {
+      "id": "redact_ssn",
+      "selector": "/root/user/ssn",
+      "target": "text",
+      "method": "replace_constant",
+      "params": {
+        "value": "XXX-XX-XXXX"
+      },
+      "cascade": true
+    }
+  ]
+}
+

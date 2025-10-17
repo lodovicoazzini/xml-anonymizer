@@ -13,6 +13,8 @@ public class CompiledRule
     public string? Attribute { get; }
     public string Method { get; }
     public Dictionary<string, object>? Params { get; }
+    public bool Cascade { get; }
+    public bool CaseSensitive { get; }
 
     public CompiledRule(AnonymizationRule rule)
     {
@@ -22,6 +24,8 @@ public class CompiledRule
         Attribute = rule.Attribute;
         Method = rule.Method;
         Params = rule.Params;
+        Cascade = rule.Cascade ?? false;
+        CaseSensitive = rule.CaseSensitive ?? false;
     }
 
     /// <summary>

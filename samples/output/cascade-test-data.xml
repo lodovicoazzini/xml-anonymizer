@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <account>
+    <id>ACC123</id>
+    <iban>419e38b40d15efbf35940f802fc128f4d608bc84c209f19069e59dd5be5508ac</iban>
+    <name>John Doe</name>
+    <description>Account for IBAN: 419e38b40d15efbf35940f802fc128f4d608bc84c209f19069e59dd5be5508ac</description>
+  </account>
+  <account>
+    <id>ACC456</id>
+    <iban>2df483e283d4f0c553acb8647796436464d0153964b1f5d6b62ea8549eb79d6c</iban>
+    <name>Jane Smith</name>
+    <description>Primary account 2df483e283d4f0c553acb8647796436464d0153964b1f5d6b62ea8549eb79d6c for transactions</description>
+  </account>
+  <transaction>
+    <from>419e38b40d15efbf35940f802fc128f4d608bc84c209f19069e59dd5be5508ac</from>
+    <to>2df483e283d4f0c553acb8647796436464d0153964b1f5d6b62ea8549eb79d6c</to>
+    <amount>1000.00</amount>
+    <memo>Transfer from 419e38b40d15efbf35940f802fc128f4d608bc84c209f19069e59dd5be5508ac to 2df483e283d4f0c553acb8647796436464d0153964b1f5d6b62ea8549eb79d6c</memo>
+  </transaction>
+</root>
+

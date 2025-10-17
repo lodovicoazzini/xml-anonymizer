@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <account>
+    <iban>[REDACTED]</iban>
+    <owner>Alice</owner>
+  </account>
+  <account>
+    <iban>[REDACTED]</iban>
+    <owner>Bob</owner>
+  </account>
+  <notes>
+    Multiple accounts with same IBAN: [REDACTED].
+    Mixed case test: ch9300762011623852957 and [REDACTED].
+  </notes>
+</root>
+

@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <user>
+    <email>0614cde947c6c7372ff7bdf35eb38cab304c2dc53eceda4d42e53c8ced53dd9c</email>
+    <name>Alice Johnson</name>
+    <ssn>XXX-XX-XXXX</ssn>
+  </user>
+  <user>
+    <email>0aa607cbd44d420d1e29d4e60f8fa8611616882263363ea1911d51be9057e135</email>
+    <name>Bob Smith</name>
+    <ssn>XXX-XX-XXXX</ssn>
+  </user>
+  <audit_log>
+    <entry>User 0614cde947c6c7372ff7bdf35eb38cab304c2dc53eceda4d42e53c8ced53dd9c logged in at 10:00 AM</entry>
+    <entry>User 0aa607cbd44d420d1e29d4e60f8fa8611616882263363ea1911d51be9057e135 accessed file X with SSN XXX-XX-XXXX</entry>
+    <entry>Email sent to 0614cde947c6c7372ff7bdf35eb38cab304c2dc53eceda4d42e53c8ced53dd9c regarding SSN: XXX-XX-XXXX</entry>
+  </audit_log>
+</root>
+

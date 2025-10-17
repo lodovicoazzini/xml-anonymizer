@@ -5,7 +5,9 @@
       "id": "anonymize_emails",
       "selector": "/root/user/email",
       "target": "text",
-      "method": "hash"
+      "method": "hash",
+      "cascade": true,
+      "case_sensitive": false
     },
     {
       "id": "redact_passwords",
@@ -20,7 +22,8 @@
       "method": "replace_constant",
       "params": {
         "value": "XXX-XX-XXXX"
-      }
+      },
+      "cascade": true
     }
   ]
 }

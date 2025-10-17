@@ -70,6 +70,16 @@
           "type": "object",
           "description": "Method-specific parameters",
           "additionalProperties": true
+        },
+        "cascade": {
+          "type": "boolean",
+          "description": "Whether to cascade replacements across all text nodes in the file",
+          "default": false
+        },
+        "case_sensitive": {
+          "type": "boolean",
+          "description": "Whether cascade matching should be case-sensitive",
+          "default": false
         }
       },
       "required": ["selector", "target", "method"],

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <user>
+    <email>alice@example.com</email>
+    <name>Alice Johnson</name>
+    <ssn>123-45-6789</ssn>
+  </user>
+  <user>
+    <email>bob@example.com</email>
+    <name>Bob Smith</name>
+    <ssn>987-65-4321</ssn>
+  </user>
+  <audit_log>
+    <entry>User alice@example.com logged in at 10:00 AM</entry>
+    <entry>User bob@example.com accessed file X with SSN 123-45-6789</entry>
+    <entry>Email sent to alice@example.com regarding SSN: 123-45-6789</entry>
+  </audit_log>
+</root>

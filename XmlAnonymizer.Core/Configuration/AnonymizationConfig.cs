@@ -67,6 +67,18 @@ public class AnonymizationRule
     /// </summary>
     [JsonPropertyName("params")]
     public Dictionary<string, object>? Params { get; set; }
+
+    /// <summary>
+    /// Whether to cascade replacements across all text nodes in the file.
+    /// </summary>
+    [JsonPropertyName("cascade")]
+    public bool? Cascade { get; set; }
+
+    /// <summary>
+    /// Whether cascade matching should be case-sensitive (default: false).
+    /// </summary>
+    [JsonPropertyName("case_sensitive")]
+    public bool? CaseSensitive { get; set; }
 }
 
 

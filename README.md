@@ -161,6 +161,37 @@ For namespaced elements, include the prefix as it appears in the XML:
 - `"text"`: Element text content
 - `"attribute"`: Element attribute (requires `attribute` field)
 
+### Cascade Replacements
+
+The `cascade` feature enables global replacement of anonymized values throughout the entire XML file. When enabled, after anonymizing values at the selector locations, the tool searches all text nodes in the file and replaces any other occurrences with the same replacement value.
+
+**Use case example**: If you have an IBAN in `/root/account/iban` that also appears in `/root/account/description` or other text fields, enabling cascade ensures all occurrences are replaced consistently.
+
+```json
+{
+  "rules": [
+    {
+      "id": "anonymize_iban",
+      "selector": "/root/account/iban",
+      "target": "text",
+      "method": "hash",
+      "cascade": true,
+      "case_sensitive": false
+    }
+  ]
+}
+```
+
+**Parameters**:
+- **cascade** (boolean, default: `false`): When `true`, replaces all occurrences of the original value in text nodes throughout the file
+- **case_sensitive** (boolean, default: `false`): Controls whether cascade matching is case-sensitive
+
+**Important notes**:
+- Cascade only applies to text nodes, not attributes
+- Multiple identical values always map to the same replacement
+- Case-insensitive matching (default) is culture-invariant
+- The processing report shows all replacement mappings (original → replacement) per rule
+
 ### Anonymization Methods
 
 #### `replace_constant`

@@ -126,7 +126,35 @@ Use a specific seed to ensure the same anonymization across multiple runs or sys
 }
 ```
 
-### Example 4: Multiple Rules
+### Example 4: Cascade Replacements
+
+**config.json:**
+```json
+{
+  "rules": [
+    {
+      "id": "anonymize_iban",
+      "selector": "/root/account/iban",
+      "target": "text",
+      "method": "hash",
+      "cascade": true,
+      "case_sensitive": false
+    }
+  ]
+}
+```
+
+The `cascade` flag enables the anonymizer to replace the matched value everywhere it appears in text nodes throughout the XML file, not just at the selector location. This is useful when sensitive data appears in multiple places, such as IBANs that might be repeated in description fields.
+
+- **cascade**: When `true`, after anonymizing the selector target, the tool searches all text nodes in the file and replaces any occurrences of the original value with the same replacement value. Default: `false`.
+- **case_sensitive**: Controls whether cascade matching is case-sensitive. Default: `false` (case-insensitive).
+
+**Important Notes:**
+- Cascade only applies to text nodes, not attributes.
+- Multiple identical originals will always map to the same replacement value.
+- The final report will show all replacement mappings (original → replacement) per rule.
+
+### Example 5: Multiple Rules
 
 **config.json:**
 ```json

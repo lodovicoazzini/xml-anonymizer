@@ -20,7 +20,7 @@ A high-performance .NET 8 command-line tool for anonymizing XML files based on c
 git clone <repository-url>
 cd xml-anonymizer
 dotnet build -c Release
-dotnet publish XmlAnonymizer.CLI -c Release -r win-x64 --self-contained
+dotnet publish XmlAnonymizer.CLI -c Release -r win-x64 --self-contained -p:PublishSingleFile=true
 ```
 
 The executable will be in `XmlAnonymizer.CLI/bin/Release/net8.0/win-x64/publish/XmlAnonymizer.exe`

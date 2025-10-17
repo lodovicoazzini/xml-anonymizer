@@ -1,0 +1,17 @@
+{
+    "rules": [
+        {
+            "selector": "/root/**/IBAN",
+            "target": "text",
+            "method": "hash"
+        },
+        {
+            "selector": "/root/**/Ownr/Nm",
+            "target": "text",
+            "method": "replace_constant",
+            "params": {
+                "value": "[REDACTED] Owner Name"
+            }
+        }
+    ]
+}

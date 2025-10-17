@@ -40,3 +40,5 @@ Write-Host "Executable location: $outputPath\XmlAnonymizer.exe" -ForegroundColor
 Write-Host "`nTo run the application:" -ForegroundColor Yellow
 Write-Host "  $outputPath\XmlAnonymizer.exe --help" -ForegroundColor White
 
+
+

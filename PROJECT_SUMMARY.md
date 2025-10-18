@@ -47,6 +47,7 @@ A production-ready .NET 8 Windows CLI tool for anonymizing XML files based on co
 - Comprehensive option handling
 - Progress reporting
 - Error handling and exit codes
+- Export mappings functionality
 
 ### Design Principles
 
@@ -87,6 +88,12 @@ A production-ready .NET 8 Windows CLI tool for anonymizing XML files based on co
 - Atomic writes (temp file + move)
 - Comprehensive error reporting
 - Validation before processing
+
+### Audit and Compliance
+- Export replacement mappings to JSON files
+- Deterministic anonymization with configurable seeds
+- Processing statistics and rule application counts
+- Timestamped mapping exports for audit trails
 
 ## Testing
 

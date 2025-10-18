@@ -69,6 +69,44 @@ XmlAnonymizer.exe --root C:\data --config config.json --seed A1B2C3D4E5F6708192A
 
 Use a specific seed to ensure the same anonymization across multiple runs or systems.
 
+### Export Replacement Mappings
+
+Export the mapping of original values to anonymized values to a JSON file for audit purposes:
+
+```powershell
+XmlAnonymizer.exe --root C:\data --config config.json --export-mappings mappings.json
+```
+
+The exported JSON file contains:
+- Export timestamp
+- Total number of rules and mappings
+- All replacement mappings organized by rule ID
+
+This is particularly useful for:
+- Audit trails and compliance
+- Debugging anonymization rules
+- Verifying that the same values are consistently anonymized
+- Creating lookup tables for reverse mapping (if needed)
+
+Example exported file:
+```json
+{
+  "ExportTimestamp": "2025-10-17T16:30:59Z",
+  "TotalRules": 2,
+  "TotalMappings": 4,
+  "Mappings": {
+    "anonymize_emails": {
+      "alice@example.com": "0a0df8824358827f5fe957e3d43475a5238a796f5f449c8907648bf87fa10f4b",
+      "bob@example.com": "878020c91282ff40cac46714f3b3301d198236bb525e508b624d3a6ebd96081d"
+    },
+    "redact_ssn": {
+      "123-45-6789": "XXX-XX-XXXX",
+      "987-65-4321": "XXX-XX-XXXX"
+    }
+  }
+}
+```
+
 ## Configuration Examples
 
 ### Example 1: Hash Email Addresses

@@ -65,6 +65,11 @@ class Program
             description: "Output encoding (default: source encoding or UTF-8)",
             getDefaultValue: () => null);
 
+        var exportMappingsOption = new Option<string?>(
+            name: "--export-mappings",
+            description: "Export replacement mappings to specified file (JSON format)",
+            getDefaultValue: () => null);
+
         var rootCommand = new RootCommand("XML Anonymizer - Anonymize XML files based on rules")
         {
             rootOption,
@@ -77,7 +82,8 @@ class Program
             backupOption,
             logLevelOption,
             seedOption,
-            encodingOption
+            encodingOption,
+            exportMappingsOption
         };
 
         rootCommand.SetHandler((context) =>
@@ -93,8 +99,9 @@ class Program
             var logLevel = context.ParseResult.GetValueForOption(logLevelOption)!;
             var seed = context.ParseResult.GetValueForOption(seedOption)!;
             var encodingName = context.ParseResult.GetValueForOption(encodingOption);
+            var exportMappingsPath = context.ParseResult.GetValueForOption(exportMappingsOption);
 
-            var exitCode = Execute(root, config, outDir, include, exclude, parallel, dryRun, backup, logLevel, seed, encodingName);
+            var exitCode = Execute(root, config, outDir, include, exclude, parallel, dryRun, backup, logLevel, seed, encodingName, exportMappingsPath);
             context.ExitCode = exitCode;
             return Task.CompletedTask;
         });
@@ -113,7 +120,8 @@ class Program
         bool createBackup,
         string logLevel,
         string seedHex,
-        string? encodingName)
+        string? encodingName,
+        string? exportMappingsPath)
     {
         try
         {
@@ -197,6 +205,21 @@ class Program
 
             // Print report
             stats.PrintReport();
+
+            // Export mappings if requested
+            if (!string.IsNullOrEmpty(exportMappingsPath))
+            {
+                try
+                {
+                    stats.ExportMappingsToFile(exportMappingsPath);
+                    Console.WriteLine($"\nMappings exported to: {exportMappingsPath}");
+                }
+                catch (Exception ex)
+                {
+                    Console.Error.WriteLine($"\nError exporting mappings: {ex.Message}");
+                    return 1;
+                }
+            }
 
             if (stats.FilesFailed > 0)
             {

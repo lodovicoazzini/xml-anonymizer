@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace XmlAnonymizer.Core.Processing;
 
 /// <summary>
@@ -84,6 +86,53 @@ public class ProcessingStatistics
                 Console.WriteLine($"  ... and {Errors.Count - 10} more");
             }
         }
+    }
+
+    /// <summary>
+    /// Exports replacement mappings to a JSON file.
+    /// </summary>
+    /// <param name="filePath">Path to the output JSON file</param>
+    public void ExportMappingsToFile(string filePath)
+    {
+        if (!ReplacementMappingsByRule.Any())
+        {
+            // Create empty mappings file if no mappings exist
+            var emptyMappings = new Dictionary<string, Dictionary<string, string>>();
+            var emptyJson = JsonSerializer.Serialize(emptyMappings, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(filePath, emptyJson);
+            return;
+        }
+
+        // Ensure output directory exists
+        var outputDir = Path.GetDirectoryName(filePath);
+        if (!string.IsNullOrEmpty(outputDir))
+        {
+            Directory.CreateDirectory(outputDir);
+        }
+
+        // Create export data structure
+        var exportData = new
+        {
+            ExportTimestamp = DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"),
+            TotalRules = ReplacementMappingsByRule.Count,
+            TotalMappings = ReplacementMappingsByRule.Values.Sum(m => m.Count),
+            Mappings = ReplacementMappingsByRule.OrderBy(x => x.Key).ToDictionary(
+                kvp => kvp.Key,
+                kvp => kvp.Value.OrderBy(m => m.Key).ToDictionary(
+                    mapping => mapping.Key,
+                    mapping => mapping.Value
+                )
+            )
+        };
+
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+        };
+
+        var json = JsonSerializer.Serialize(exportData, options);
+        File.WriteAllText(filePath, json);
     }
 }
 

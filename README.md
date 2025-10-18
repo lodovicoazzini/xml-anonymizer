@@ -57,6 +57,38 @@ XmlAnonymizer --root C:\data --config rules.json --backup
 XmlAnonymizer --root C:\data --config rules.json --include "**/*.xml" --exclude "**/test/**"
 ```
 
+### Export Replacement Mappings
+
+Export the mapping of original values to anonymized values to a JSON file:
+
+```bash
+XmlAnonymizer --root C:\data --config rules.json --export-mappings mappings.json
+```
+
+The exported JSON file contains:
+- Export timestamp
+- Total number of rules and mappings
+- All replacement mappings organized by rule ID
+
+Example output:
+```json
+{
+  "ExportTimestamp": "2025-10-17T16:30:59Z",
+  "TotalRules": 2,
+  "TotalMappings": 4,
+  "Mappings": {
+    "anonymize_emails": {
+      "alice@example.com": "0a0df8824358827f5fe957e3d43475a5238a796f5f449c8907648bf87fa10f4b",
+      "bob@example.com": "878020c91282ff40cac46714f3b3301d198236bb525e508b624d3a6ebd96081d"
+    },
+    "redact_ssn": {
+      "123-45-6789": "XXX-XX-XXXX",
+      "987-65-4321": "XXX-XX-XXXX"
+    }
+  }
+}
+```
+
 ### All Options
 
 ```
@@ -72,6 +104,7 @@ Options:
   --log <level>          Log level: trace|debug|info|warn|error (default: info)
   --seed <hex>           Hex string for deterministic hashing (default: zeros)
   --encoding <name>      Output encoding (default: source or UTF-8)
+  --export-mappings <file> Export replacement mappings to JSON file
 ```
 
 ## Configuration
